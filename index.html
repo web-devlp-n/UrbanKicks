@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UrbanKicks</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+scroll-behavior:smooth;
+}
+
+/* LIGHT MODE */
+
+:root{
+--bg:#ffffff;
+--text:#111827;
+--card:#f1f5f9;
+--accent:#22c55e;
+}
+
+/* DARK MODE */
+
+body.dark{
+--bg:#020617;
+--text:#ffffff;
+--card:#1e293b;
+--accent:#22c55e;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 5%;
+background:var(--bg);
+position:fixed;
+width:100%;
+z-index:1000;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav h1{
+color:var(--accent);
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:var(--text);
+}
+
+.menu-btn{
+display:none;
+font-size:26px;
+cursor:pointer;
+}
+
+.theme-toggle{
+cursor:pointer;
+padding:6px 14px;
+border-radius:20px;
+background:var(--accent);
+color:white;
+}
+
+/* MOBILE MENU */
+
+@media(max-width:768px){
+
+.menu-btn{
+display:block;
+}
+
+nav ul{
+position:absolute;
+top:60px;
+right:0;
+flex-direction:column;
+background:var(--bg);
+width:200px;
+display:none;
+padding:20px;
+}
+
+nav ul.show{
+display:flex;
+}
+
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+
+background:
+linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1600");
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+color:white;
+}
+
+.hero h2{
+font-size:48px;
+}
+
+.hero p{
+margin:15px 0;
+}
+
+.hero button{
+padding:12px 30px;
+border:none;
+background:#22c55e;
+color:white;
+border-radius:30px;
+cursor:pointer;
+}
+
+/* PRODUCTS */
+
+.products{
+padding:80px 10%;
+text-align:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.card{
+background:var(--card);
+border-radius:12px;
+overflow:hidden;
+transition:0.3s;
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.card h3{
+margin-top:10px;
+}
+
+.card p{
+margin:10px;
+}
+
+.card button{
+padding:10px 20px;
+background:var(--accent);
+border:none;
+border-radius:20px;
+cursor:pointer;
+margin-bottom:15px;
+color:white;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+/* ABOUT */
+
+.about{
+padding:80px 15%;
+text-align:center;
+}
+
+.about p{
+margin-top:20px;
+line-height:1.7;
+}
+
+/* CONTACT */
+
+.contact{
+padding:60px;
+text-align:center;
+background:var(--card);
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:20px;
+margin-top:40px;
+background:var(--card);
+}
+
+/* PAYMENT POPUP */
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.popup-box{
+background:white;
+color:black;
+padding:30px;
+border-radius:10px;
+text-align:center;
+}
+
+.pay-btn{
+display:block;
+margin:10px auto;
+padding:10px 20px;
+background:#22c55e;
+border:none;
+border-radius:20px;
+cursor:pointer;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<h1>UrbanKicks</h1>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<ul id="menu">
+<li><a href="#home" onclick="closeMenu()">Home</a></li>
+<li><a href="#products" onclick="closeMenu()">Products</a></li>
+<li><a href="#about" onclick="closeMenu()">About</a></li>
+<li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+</ul>
+
+<div class="theme-toggle" onclick="toggleTheme()">Theme</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<h2>Step Into Style</h2>
+
+<p>Premium sneakers for everyday comfort and street fashion.</p>
+
+<button onclick="scrollProducts()">Shop Now</button>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+
+<h2>Featured Sneakers</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519">
+<h3>Urban Runner</h3>
+<p>₹9,999</p>
+<button onclick="buyNow()">Buy Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77">
+<h3>Street Classic</h3>
+<p>₹7,499</p>
+<button onclick="buyNow()">Buy Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f">
+<h3>Air Flex</h3>
+<p>₹8,599</p>
+<button onclick="buyNow()">Buy Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a">
+<h3>Sport Max</h3>
+<p>₹10,999</p>
+<button onclick="buyNow()">Buy Now</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<h2>About UrbanKicks</h2>
+
+<p>
+
+UrbanKicks is a modern sneaker brand that blends fashion, comfort, and performance.  
+Our goal is to provide high-quality sneakers designed for everyday lifestyle and street fashion.  
+Each pair is crafted using premium materials to deliver durability and comfort.
+
+Whether you are walking through the city, hitting the gym, or meeting friends, UrbanKicks helps you step forward with confidence and style.
+
+</p>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<h2>Contact Us</h2>
+
+<p>Email: support@urbankicks.com</p>
+
+</section>
+
+<footer>
+
+© 2026 UrbanKicks | Step Into Style
+
+</footer>
+
+<!-- PAYMENT POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-box">
+
+<h3>Select Payment</h3>
+
+<button class="pay-btn" onclick="pay('gpay')">Google Pay</button>
+
+<button class="pay-btn" onclick="pay('phonepe')">PhonePe</button>
+
+<button class="pay-btn" onclick="pay('paytm')">Paytm</button>
+
+<br>
+
+<button onclick="closePopup()">Cancel</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* MENU */
+
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("show")
+}
+
+function closeMenu(){
+document.getElementById("menu").classList.remove("show")
+}
+
+/* SCROLL */
+
+function scrollProducts(){
+document.getElementById("products").scrollIntoView()
+}
+
+/* BUY */
+
+function buyNow(){
+document.getElementById("popup").style.display="flex"
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none"
+}
+
+/* PAYMENT */
+
+function pay(method){
+
+if(method==="gpay"){
+window.open("https://pay.google.com","_blank")
+}
+
+if(method==="phonepe"){
+window.open("https://www.phonepe.com","_blank")
+}
+
+if(method==="paytm"){
+window.open("https://paytm.com","_blank")
+}
+
+}
+
+/* THEME */
+
+function toggleTheme(){
+
+document.body.classList.toggle("dark")
+
+if(document.body.classList.contains("dark")){
+localStorage.setItem("theme","dark")
+}else{
+localStorage.setItem("theme","light")
+}
+
+}
+
+/* LOAD THEME */
+
+window.onload=function(){
+
+let savedTheme=localStorage.getItem("theme")
+
+if(savedTheme==="dark"){
+document.body.classList.add("dark")
+}
+
+}
+
+</script>
+
+</body>
+</html>
